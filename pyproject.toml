@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agents-platform"
+version = "0.1.0"
+description = "Common agent SDK and gateway foundation built around LangGraph and Deep Agents."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.111",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "PyJWT>=2.8",
+    "psycopg[binary]>=3.2",
+    "redis>=5.0",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+runtime = [
+    "langgraph>=0.2",
+    "deepagents>=0.0.3",
+]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+]
+
+[tool.setuptools]
+packages = [
+    "agents_platform_sdk",
+    "agent_gateway",
+    "examples",
+    "examples.music_workshop",
+    "examples.planner_agent",
+    "examples.worker_agent",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

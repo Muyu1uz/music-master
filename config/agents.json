@@ -1,0 +1,283 @@
+{
+  "agents": [
+    {
+      "agent_id": "planner-agent",
+      "version": "0.1.0",
+      "name": "Planner Agent",
+      "description": "Plans complex tasks and delegates concrete work through the Gateway.",
+      "runtime": "deepagents",
+      "endpoint": "http://localhost:8010",
+      "capabilities": [
+        {
+          "name": "plan_and_delegate",
+          "description": "Plan a task and call worker-agent."
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "goal": {
+            "type": "string"
+          }
+        },
+        "required": ["goal"]
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "tools": [],
+      "permissions": {
+        "scopes": ["agent:invoke"],
+        "allowed_agents": ["worker-agent"],
+        "allowed_tools": []
+      },
+      "model_preferences": [],
+      "metadata": {}
+    },
+    {
+      "agent_id": "worker-agent",
+      "version": "0.1.0",
+      "name": "Worker Agent",
+      "description": "Executes concrete subtasks for planner-agent.",
+      "runtime": "custom",
+      "endpoint": "http://localhost:8011",
+      "capabilities": [
+        {
+          "name": "execute_task",
+          "description": "Run a single planned task."
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string"
+          }
+        },
+        "required": ["task"]
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "tools": [],
+      "permissions": {
+        "scopes": ["agent:invoke"],
+        "allowed_agents": [],
+        "allowed_tools": []
+      },
+      "model_preferences": [],
+      "metadata": {}
+    },
+    {
+      "agent_id": "music-workshop-agent",
+      "version": "0.1.0",
+      "name": "Music Workshop Agent",
+      "description": "Collects music requirements and delegates song creation work to specialist agents.",
+      "runtime": "custom",
+      "endpoint": "http://localhost:8020",
+      "capabilities": [
+        {
+          "name": "music_workshop",
+          "description": "Create a complete song brief from a prompt."
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string"
+          },
+          "answers": {
+            "type": "object"
+          },
+          "random_seed": {
+            "type": "integer"
+          }
+        },
+        "required": ["prompt"]
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "tools": [],
+      "permissions": {
+        "scopes": ["agent:invoke"],
+        "allowed_agents": [
+          "lyrics-agent",
+          "arrangement-agent",
+          "composition-agent",
+          "cover-agent",
+          "song-summary-agent"
+        ],
+        "allowed_tools": []
+      },
+      "model_preferences": [],
+      "metadata": {}
+    },
+    {
+      "agent_id": "lyrics-agent",
+      "version": "0.1.0",
+      "name": "Lyrics Agent",
+      "description": "Writes lyrics drafts.",
+      "runtime": "custom",
+      "endpoint": "http://localhost:8021",
+      "capabilities": [
+        {
+          "name": "write_lyrics"
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "requirements": {
+            "type": "object"
+          }
+        },
+        "required": ["requirements"]
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "tools": [],
+      "permissions": {
+        "scopes": ["agent:invoke"],
+        "allowed_agents": [],
+        "allowed_tools": []
+      },
+      "model_preferences": [],
+      "metadata": {}
+    },
+    {
+      "agent_id": "arrangement-agent",
+      "version": "0.1.0",
+      "name": "Arrangement Agent",
+      "description": "Designs arrangement and production direction.",
+      "runtime": "custom",
+      "endpoint": "http://localhost:8022",
+      "capabilities": [
+        {
+          "name": "design_arrangement"
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "requirements": {
+            "type": "object"
+          }
+        },
+        "required": ["requirements"]
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "tools": [],
+      "permissions": {
+        "scopes": ["agent:invoke"],
+        "allowed_agents": [],
+        "allowed_tools": []
+      },
+      "model_preferences": [],
+      "metadata": {}
+    },
+    {
+      "agent_id": "composition-agent",
+      "version": "0.1.0",
+      "name": "Composition Agent",
+      "description": "Suggests melody, harmony, tempo, and structure.",
+      "runtime": "custom",
+      "endpoint": "http://localhost:8023",
+      "capabilities": [
+        {
+          "name": "compose_song"
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "requirements": {
+            "type": "object"
+          }
+        },
+        "required": ["requirements"]
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "tools": [],
+      "permissions": {
+        "scopes": ["agent:invoke"],
+        "allowed_agents": [],
+        "allowed_tools": []
+      },
+      "model_preferences": [],
+      "metadata": {}
+    },
+    {
+      "agent_id": "cover-agent",
+      "version": "0.1.0",
+      "name": "Cover Agent",
+      "description": "Creates cover art prompts.",
+      "runtime": "custom",
+      "endpoint": "http://localhost:8024",
+      "capabilities": [
+        {
+          "name": "create_cover_prompt"
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "requirements": {
+            "type": "object"
+          }
+        },
+        "required": ["requirements"]
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "tools": [],
+      "permissions": {
+        "scopes": ["agent:invoke"],
+        "allowed_agents": [],
+        "allowed_tools": []
+      },
+      "model_preferences": [],
+      "metadata": {}
+    },
+    {
+      "agent_id": "song-summary-agent",
+      "version": "0.1.0",
+      "name": "Song Summary Agent",
+      "description": "Combines specialist outputs into final song generation prompts.",
+      "runtime": "custom",
+      "endpoint": "http://localhost:8025",
+      "capabilities": [
+        {
+          "name": "summarize_song"
+        }
+      ],
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "requirements": {
+            "type": "object"
+          }
+        },
+        "required": ["requirements"]
+      },
+      "output_schema": {
+        "type": "object"
+      },
+      "tools": [],
+      "permissions": {
+        "scopes": ["agent:invoke"],
+        "allowed_agents": [],
+        "allowed_tools": []
+      },
+      "model_preferences": [],
+      "metadata": {}
+    }
+  ]
+}
